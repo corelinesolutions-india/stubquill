@@ -919,6 +919,30 @@ function initTool() {
     showNotice("Reset to the sample invoice and cleared saved details.", "info");
   });
 
+
+  window.addEventListener("hashchange", () => {
+    const res = parseShareHash(window.location.hash);
+    if (!res.present) return;
+    if (res.error) {
+      showNotice("This link could not be read. Your saved details were left as they were.", "warn");
+      return;
+    }
+    shareMode = true;
+    const s = res.setup;
+    doc.docType = s.docType;
+    doc.country = s.country;
+    doc.currency = s.currency;
+    doc.taxLabel = s.taxLabel;
+    doc.taxRate = s.taxRate;
+    doc.pricesIncludeTax = s.pricesIncludeTax;
+    doc.paper = s.paper;
+    doc.layout = s.layout;
+    doc.regLabel = COUNTRY_PRESETS[s.country].regLabel;
+    doc.docTitle = s.docType === "invoice" ? COUNTRY_PRESETS[s.country].docTitle : DOC_TYPES[s.docType].defaultTitle;
+    renderAll();
+    showNotice("Opened shared setup for this visit. Your saved details were not changed.", "info");
+  });
+
   // Initial render
   renderAll();
 

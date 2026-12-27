@@ -389,7 +389,7 @@ export async function buildInvoicePdf(doc, { logoData = null } = {}) {
   // From block (left column)
   const colW = (contentW - 24) / 2;
   drawText("FROM", M, leftY - 9, 8.5, { bold: true, color: MUTED });
-  leftY -= 21;
+  leftY -= 24;
   if (doc.fromName) {
     for (const ln of wrapText(doc.fromName, colW, 11, true)) {
       drawText(ln, M, leftY, 11, { bold: true, color: INK });
@@ -425,7 +425,7 @@ export async function buildInvoicePdf(doc, { logoData = null } = {}) {
   }
   rightY -= 6;
   drawText("BILL TO", rightX, rightY - 9, 8.5, { bold: true, color: MUTED });
-  rightY -= 21;
+  rightY -= 24;
   if (doc.billToName) {
     for (const ln of wrapText(doc.billToName, colW, 11, true)) {
       drawText(ln, rightX, rightY, 11, { bold: true, color: INK });
