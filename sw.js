@@ -1,4 +1,4 @@
-const CACHE_NAME = "stubquill-v1-20261227";
+const CACHE_NAME = "stubquill-v2-20261227";
 const PRECACHE = [
   "/",
   "/invoice-generator",

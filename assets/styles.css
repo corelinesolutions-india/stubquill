@@ -1165,11 +1165,11 @@ input, textarea, button {
     gap: 8px;
   }
   .key-group {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow-x: visible;
     max-width: 100%;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
+    row-gap: 8px;
+    column-gap: 8px;
   }
   .key-btn {
     flex: 0 0 auto;
